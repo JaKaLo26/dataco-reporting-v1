@@ -1,0 +1,2 @@
+/no_think
+Prüfe den KPI-Katalog und die Berechnungslogik von DataCo Reporting 1.0 kritisch. Kontext sind README.md und lib/report.js; keine Rohdaten. Gesucht sind konkrete fachliche oder technische Fehler mit Priorität und präziser Korrektur. Achte besonders auf Grain (Auftragsposition vs Bestellung), Prozentbeitrag bei Quoten und Durchschnitten, mehrere Kategorien je Bestellung, fehlende Werte und die Bezeichnung von Sales als Umsatz. Erfinde keine Testausführung. Antworte kompakt auf Deutsch.

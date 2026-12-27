@@ -1,0 +1,39 @@
+# DataCo Reporting 1.0
+
+Lokales Reporting für den Datensatz **DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS**. Acht vorgegebene KPI sind suchbar und nach Versandart, Markt, Bestellregion, Abteilung oder Kategorie aufschlüsselbar. Jahr, Versandart und Markt können gefiltert werden. Die Ansicht zeigt die verwendeten Spalten, Zähler, Nenner, gefilterte Zeilen und den prozentualen Beitrag jeder Gruppe.
+
+## Start
+
+Node.js 20 oder neuer:
+
+```powershell
+node --test
+node server.js
+```
+
+Im Browser `http://127.0.0.1:3000` öffnen. Ohne Originaldatei startet die Anwendung mit sechs **synthetischen Demo-Zeilen**. Für echte Daten die Datei `DataCoSupplyChainDataset.csv` unter `data/` ablegen und den Server neu starten. Alternativ einen absoluten Pfad über `DATACO_CSV` setzen. Der Ordner `data/` wird nicht eingecheckt, da der Datensatz Kunden- und Kontaktfelder enthalten kann. Die Anwendung liest nur benötigte KPI- und Gruppierungsspalten in den Arbeitsspeicher; die Originaldatei wird nicht über HTTP ausgegeben. Der Server lauscht nur auf `127.0.0.1`.
+
+Die Feldbeschreibung `DescriptionDataCoSupplyChain.csv` kann zur fachlichen Prüfung ebenfalls lokal in `data/` liegen. Die aktuelle Version liest sie noch nicht automatisch ein.
+
+## Kennzahlen und Beitrag
+
+| Kennzahl | Berechnung | Beitrag je Gruppe |
+| --- | --- | --- |
+| Auftragspositionen | Anzahl Zeilen | Zeilen der Gruppe / alle Zeilen |
+| Bestellungen | Anzahl eindeutiger `Order Id` | Bestellungen der Gruppe / alle Bestellungen |
+| Umsatz | Summe `Sales` | Umsatz der Gruppe / Gesamtumsatz |
+| Verkaufte Stückzahl | Summe `Order Item Quantity` | Stückzahl der Gruppe / Gesamtstückzahl |
+| Rabattvolumen | Summe `Order Item Discount` | Rabatt der Gruppe / Gesamtrabatt |
+| Verspätungsquote | `Late_delivery_risk = 1` / gültige Zeilen | Verspätete Positionen der Gruppe / alle verspäteten Positionen |
+| Mittlere tatsächliche Versanddauer | Summe `Days for shipping (real)` / gültige Zeilen | Tagessumme der Gruppe / gesamte Tagessumme |
+| Mittlere geplante Versanddauer | Summe `Days for shipment (scheduled)` / gültige Zeilen | Tagessumme der Gruppe / gesamte Tagessumme |
+
+Bei der Verspätungsquote zeigt die Grafik den Anteil einer Gruppe an **allen verspäteten Positionen**; dies ist kein Einfluss auf die Quote. Bei Durchschnittswerten zeigt sie den Anteil an der **gesamten Tagessumme**. Dieser Anteil zerlegt den Gesamtmittelwert rechnerisch, hängt aber auch von der Gruppengröße ab. Die Gruppenkennzahl wird daneben angezeigt. Bei Zähler null ist ein Prozentbeitrag undefiniert. Der KPI „Bestellungen“ kann im echten Datensatz nicht nach Abteilung oder Kategorie aufgeteilt werden, da Bestellungen dort mehrfach zugeordnet sind; diese Gruppierungen sind in der Auswahl deaktiviert. Für positionenbezogene Kennzahlen bleiben sie nutzbar. Fehlende und ungültige Zahlen werden aus den jeweiligen Nennern ausgeschlossen. Die Daten sind auf Auftragspositions-Ebene; die Verspätungsquote ist folglich eine **Positionsquote**.
+
+## Datenquelle und Grenzen
+
+Fabian Constante, Fernando Silva und António Pereira, [DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS, Version 5](https://data.mendeley.com/datasets/8gx2fvg2k6/5), DOI 10.17632/8gx2fvg2k6.5, **CC BY 4.0**. Die CSV und Feldbeschreibung wurden für diesen Testlauf lokal geladen und die acht KPIs auf 180.519 Positionen berechnet. Einzelheiten zur konkreten Downloadquelle, Prüfsumme und Datenqualität stehen in [DATENPROVENIENZ.md](DATENPROVENIENZ.md). `Sales` und `Order Item Discount` tragen im Datensatz keine in dieser Anwendung verifizierte Währungsangabe. Die Anwendung wertet keine Clickstream-Datei aus.
+
+## LM Studio
+
+Die bestehende lokale Zusammenarbeit unter `agenten/` verwendet `http://127.0.0.1:1234/v1` und `qwen/qwen3.5-9b`. Ein Modelllauf ist für die fachliche Zweitprüfung des KPI-Katalogs vorgesehen. Das Dashboard selbst benötigt LM Studio nicht, damit Berechnung und Rechenweg deterministisch bleiben.
