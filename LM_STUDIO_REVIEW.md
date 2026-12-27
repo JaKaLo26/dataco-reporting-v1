@@ -10,3 +10,5 @@ Am 27. Dezember 2026 wurde der KPI-Katalog samt `README.md` und `lib/report.js` 
 | Die Verspätungsquote wird auf Positionen berechnet. | Definition und Nenner geprüft; in UI und README ausdrücklich als Positionsquote beschrieben. |
 
 Der Modelllauf ist eine Zweitmeinung, kein Beleg für ausgeführte Tests. Die tatsächlich ausgeführten Node-Tests und die Prüfung am lokalen CSV stehen separat im README und in `DATENPROVENIENZ.md`.
+
+Spätere Projektentscheidung: Der Auftraggeber wählte EUR als **Anzeigeannahme** für Geldbeträge. Die bei dieser Zweitprüfung offene Quellwährung wurde dadurch nicht nachträglich verifiziert.

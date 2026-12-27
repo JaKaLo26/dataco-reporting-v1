@@ -19,3 +19,5 @@ Stand: 27. Dezember 2026. Die Rollen KPI/Controlling, Datenarchitektur/Nutzungsr
 - Qualitätssicherung: zwölf automatisierte Tests einschließlich des Bestellstatus-Filters, HTTP-API mit echtem und synthetischem CSV, Fehlerfall für fehlenden Pfad und JavaScript-Syntax geprüft. In der neuen Ansicht wurden 28.965 Bestellungen und 101.412 ausgeschlossene Positionen am echten CSV bestätigt.
 
 Die fachliche Zweitmeinung mit LM Studio ist separat in `LM_STUDIO_REVIEW.md` dokumentiert und zählt nicht als diese Abnahme. Ein Browser-Rendering wurde in dieser Umgebung nicht geprüft.
+
+Nach dieser Abnahme legte der Auftraggeber EUR als Währung für die **Anzeige** fest. Die Quelldatei belegt EUR nicht; die Zahlen werden unverändert mit dem Zeichen € dargestellt.
