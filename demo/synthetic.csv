@@ -1,7 +1,7 @@
-Order Id,Order Item Id,Sales,Order Item Quantity,Late_delivery_risk,Delivery Status,Days for shipping (real),Days for shipment (scheduled),Order Item Discount,Market,Shipping Mode,Order Region,Department Name,Category Name,order date (DateOrders)
-1001,1,100,2,1,Late delivery,5,3,10,Europe,Standard Class,Western Europe,Fitness,Cardio,2020-01-01
-1001,2,50,1,1,Late delivery,5,3,0,Europe,Standard Class,Western Europe,Fitness,Cardio,2020-01-01
-1002,3,200,4,0,Shipping on time,2,3,20,Europe,First Class,Western Europe,Apparel,Cleats,2020-01-02
-1003,4,80,2,1,Late delivery,6,4,5,Pacific Asia,Standard Class,Southeast Asia,Apparel,Cleats,2020-01-03
-1004,5,120,3,0,Shipping on time,3,4,0,Pacific Asia,Second Class,Southeast Asia,Fitness,Cardio,2020-01-04
-1005,6,60,1,0,Shipping canceled,2,4,0,Europe,Second Class,Western Europe,Fitness,Cardio,2020-01-05
+Order Id,Order Item Id,Sales,Order Item Quantity,Late_delivery_risk,Delivery Status,Days for shipping (real),Days for shipment (scheduled),Order Item Discount,Market,Shipping Mode,Order Region,Department Name,Category Name,order date (DateOrders),Order Status
+1001,1,100,2,1,Late delivery,5,3,10,Europe,Standard Class,Western Europe,Fitness,Cardio,2020-01-01,COMPLETE
+1001,2,50,1,1,Late delivery,5,3,0,Europe,Standard Class,Western Europe,Fitness,Cardio,2020-01-01,COMPLETE
+1002,3,200,4,0,Shipping on time,2,3,20,Europe,First Class,Western Europe,Apparel,Cleats,2020-01-02,CLOSED
+1003,4,80,2,1,Late delivery,6,4,5,Pacific Asia,Standard Class,Southeast Asia,Apparel,Cleats,2020-01-03,PENDING
+1004,5,120,3,0,Shipping on time,3,4,0,Pacific Asia,Second Class,Southeast Asia,Fitness,Cardio,2020-01-04,PROCESSING
+1005,6,60,1,0,Shipping canceled,2,4,0,Europe,Second Class,Western Europe,Fitness,Cardio,2020-01-05,CANCELED

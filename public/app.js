@@ -8,7 +8,7 @@ function term(label, value) { const dt=document.createElement('dt'), dd=document
 async function update() {
   for (const opt of $('dimension').options) opt.disabled = $('kpi').value === 'orders' && !meta.orderDimensions.includes(opt.value);
   if ($('dimension').selectedOptions[0]?.disabled) $('dimension').value = meta.orderDimensions[0];
-  const params = new URLSearchParams({ kpi:$('kpi').value, dimension:$('dimension').value, year:$('year').value, mode:$('mode').value, market:$('market').value });
+  const params = new URLSearchParams({ kpi:$('kpi').value, dimension:$('dimension').value, year:$('year').value, mode:$('mode').value, market:$('market').value, orderStatus:$('orderStatus').value });
   const response = await fetch(`/api/report?${params}`), result = await response.json();
   $('error').hidden = response.ok;
   if (!response.ok) { put('error', result.error); return; }
@@ -31,7 +31,8 @@ async function update() {
   term('Verwendete Spalten', source.columns.join(', '));
   term('Gruppierung', `${result.dimension.label} (${result.dimension.column})`);
   if (kpi.scope) term('Einordnung', kpi.scope);
-  term('Filter', `Jahr: ${result.filter.year || 'alle'} · Versandart: ${result.filter.mode || 'alle'} · Markt: ${result.filter.market || 'alle'}`);
+  term('Filter', `Jahr: ${result.filter.year || 'alle'} · Versandart: ${result.filter.mode || 'alle'} · Markt: ${result.filter.market || 'alle'} · Bestellstatus: ${result.filter.orderStatus === 'closed' ? 'COMPLETE/CLOSED' : 'alle'}`);
+  if (result.filter.orderStatus === 'closed') term('Durch Bestellstatus ausgeschlossen', `${nf.format(result.excludedByOrderStatus)} Positionen`);
   term('Eingelesen', new Date(source.loadedAt).toLocaleString('de-DE'));
   put('calculation', `${kpi.method}. Zähler: ${nf.format(result.numerator)}; Nenner: ${nf.format(result.denominator)}. Die Beiträge summieren sich bei positivem Zähler zu 100 %.`);
 }
@@ -42,11 +43,14 @@ async function init() {
   for (const k of meta.kpis.filter(x=>x.available)) { $('kpi').append(option(k.id,k.label)); $('kpi-list').append(option(k.label,k.label)); }
   for (const d of meta.dimensions.filter(x=>x.available)) $('dimension').append(option(d.id,d.label));
   $('year').append(option('','Alle')); $('mode').append(option('','Alle')); $('market').append(option('','Alle'));
+  $('orderStatus').append(option('', 'Alle Bestellstatus'));
+  if (meta.orderStatusFilterAvailable) $('orderStatus').append(option('closed', 'Nur COMPLETE/CLOSED'));
+  else $('orderStatus').disabled = true;
   for (const value of meta.filters.year) $('year').append(option(value,value));
   for (const value of meta.filters.mode) $('mode').append(option(value,value));
   for (const value of meta.filters.market) $('market').append(option(value,value));
   $('kpi').value='lateRate';
-  for (const id of ['kpi','dimension','year','mode','market']) $(id).addEventListener('change',()=>update().catch(showError));
+  for (const id of ['kpi','dimension','year','mode','market','orderStatus']) $(id).addEventListener('change',()=>update().catch(showError));
   $('search').addEventListener('input',()=>{const q=$('search').value.trim().toLocaleLowerCase('de'); if (!q) return; const match=meta.kpis.find(k=>k.available && [k.label,...(k.aliases||[])].some(label=>label.toLocaleLowerCase('de').includes(q))); if(match){$('kpi').value=match.id;update().catch(showError);}});
   await update();
 }

@@ -1,6 +1,6 @@
 # DataCo Reporting 1.0
 
-Lokales Reporting für den Datensatz **DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS**. Acht vorgegebene KPI sind suchbar und nach Versandart, Markt, Bestellregion, Abteilung oder Kategorie aufschlüsselbar. Jahr, Versandart und Markt können gefiltert werden. Die Ansicht zeigt die verwendeten Spalten, Zähler, Nenner, gefilterte Zeilen und den prozentualen Beitrag jeder Gruppe.
+Lokales Reporting für den Datensatz **DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS**. Acht vorgegebene KPI sind suchbar und nach Versandart, Markt, Bestellregion, Abteilung oder Kategorie aufschlüsselbar. Jahr, Versandart, Markt und Bestellstatus können gefiltert werden. Die Ansicht zeigt die verwendeten Spalten, Zähler, Nenner, gefilterte Zeilen und den prozentualen Beitrag jeder Gruppe.
 
 Die rollenbasierte Abnahme ohne LM Studio ist in [ABNAHME.md](ABNAHME.md) dokumentiert.
 
@@ -17,20 +17,24 @@ Im Browser `http://127.0.0.1:3000` öffnen. Ohne Originaldatei startet die Anwen
 
 Die Feldbeschreibung `DescriptionDataCoSupplyChain.csv` kann zur fachlichen Prüfung ebenfalls lokal in `data/` liegen. Die aktuelle Version liest sie noch nicht automatisch ein.
 
+## Ansicht ohne offene Bestellungen
+
+Im Feld **Bestellstatus** kann zwischen „Alle Bestellstatus“ und „Nur COMPLETE/CLOSED“ gewechselt werden. Die zweite Ansicht lässt `PENDING`, `PENDING_PAYMENT`, `PROCESSING`, `ON_HOLD`, `PAYMENT_REVIEW`, `SUSPECTED_FRAUD` und `CANCELED` aus sämtlichen KPI-Berechnungen weg. Die Herkunftsansicht zeigt, wie viele Positionen dadurch ausgeschlossen wurden und nennt `Order Status` als verwendete Spalte. `COMPLETE` und `CLOSED` sind die beiden im Datensatz als abgeschlossen bezeichneten Statuswerte; dies allein belegt noch keinen realisierten Umsatz oder eine vollständig zugestellte Bestellung. Ohne ausdrückliche Auswahl bleibt die Ansicht „Alle Bestellstatus“ aktiv.
+
 ## Kennzahlen und Beitrag
 
 | Kennzahl | Berechnung | Beitrag je Gruppe |
 | --- | --- | --- |
 | Auftragspositionen | Anzahl Zeilen | Zeilen der Gruppe / alle Zeilen |
 | Bestellungen | Anzahl eindeutiger `Order Id` | Bestellungen der Gruppe / alle Bestellungen |
-| Sales vor Rabatt | Summe `Sales` über alle Bestellstatus | Sales der Gruppe / gesamte Sales-Summe |
-| Positionsmenge | Summe `Order Item Quantity` über alle Bestellstatus | Menge der Gruppe / Gesamtmenge |
+| Sales vor Rabatt | Summe `Sales` über gewählte Bestellstatus | Sales der Gruppe / gesamte Sales-Summe |
+| Positionsmenge | Summe `Order Item Quantity` über gewählte Bestellstatus | Menge der Gruppe / Gesamtmenge |
 | Rabattvolumen | Summe `Order Item Discount` | Rabatt der Gruppe / Gesamtrabatt |
 | Verspätungsquote | `Late_delivery_risk = 1` / gültige, nicht stornierte Positionen | Verspätete Positionen der Gruppe / alle verspäteten Positionen |
 | Mittlere tatsächliche Versanddauer | Summe `Days for shipping (real)` / gültige, nicht stornierte Positionen | Tagessumme der Gruppe / gesamte Tagessumme |
 | Mittlere geplante Versanddauer | Summe `Days for shipment (scheduled)` / gültige, nicht stornierte Positionen | Tagessumme der Gruppe / gesamte Tagessumme |
 
-Bei der Verspätungsquote zeigt die Grafik den Anteil einer Gruppe an **allen verspäteten Positionen**; dies ist kein Einfluss auf die Quote. Bei Durchschnittswerten zeigt sie den Anteil an der **gesamten Tagessumme**. Dieser Anteil zerlegt den Gesamtmittelwert rechnerisch, hängt aber auch von der Gruppengröße ab. Die Gruppenkennzahl wird daneben angezeigt. Bei Zähler null ist ein Prozentbeitrag undefiniert. Der KPI „Bestellungen“ kann im echten Datensatz nicht nach Abteilung oder Kategorie aufgeteilt werden, da Bestellungen dort mehrfach zugeordnet sind; diese Gruppierungen sind in der Auswahl deaktiviert. Für positionenbezogene Kennzahlen bleiben sie nutzbar. Fehlende und ungültige Zahlen werden aus den jeweiligen Nennern ausgeschlossen. Die Daten sind auf Auftragspositions-Ebene; die Verspätungsquote ist folglich eine **Positionsquote**. `Shipping canceled` wird aus Verspätungsquote und Versanddauern ausgeschlossen; die verbleibenden Positionen können noch einen offenen Bestellstatus haben. `Sales` ist ein Betrag vor Rabatt und enthält alle Bestellstatus, auch Stornos. Es handelt sich nicht um nachgewiesenen realisierten Umsatz.
+Bei der Verspätungsquote zeigt die Grafik den Anteil einer Gruppe an **allen verspäteten Positionen**; dies ist kein Einfluss auf die Quote. Bei Durchschnittswerten zeigt sie den Anteil an der **gesamten Tagessumme**. Dieser Anteil zerlegt den Gesamtmittelwert rechnerisch, hängt aber auch von der Gruppengröße ab. Die Gruppenkennzahl wird daneben angezeigt. Bei Zähler null ist ein Prozentbeitrag undefiniert. Der KPI „Bestellungen“ kann im echten Datensatz nicht nach Abteilung oder Kategorie aufgeteilt werden, da Bestellungen dort mehrfach zugeordnet sind; diese Gruppierungen sind in der Auswahl deaktiviert. Für positionenbezogene Kennzahlen bleiben sie nutzbar. Fehlende und ungültige Zahlen werden aus den jeweiligen Nennern ausgeschlossen. Die Daten sind auf Auftragspositions-Ebene; die Verspätungsquote ist folglich eine **Positionsquote**. `Shipping canceled` wird aus Verspätungsquote und Versanddauern ausgeschlossen. Ohne Bestellstatus-Filter können die verbleibenden Positionen noch einen offenen Bestellstatus haben. `Sales` ist ein Betrag vor Rabatt und enthält die gewählten Bestellstatus. Es handelt sich nicht um nachgewiesenen realisierten Umsatz.
 
 ## Datenquelle und Grenzen
 

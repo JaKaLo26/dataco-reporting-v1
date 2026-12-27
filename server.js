@@ -29,13 +29,13 @@ http.createServer((req, res) => {
     if (!data) return send(res, 503, { error: loadError });
     return send(res, 200, { demo: data.demo, rows: data.rows.length, loadedAt: data.loadedAt,
       kpis: catalog(data), dimensions: Object.entries(dimensions).map(([id,label]) => ({ id, label, available: data.headers.includes({mode:'Shipping Mode',market:'Market',region:'Order Region',department:'Department Name',category:'Category Name'}[id]) })),
-      orderDimensions,
+      orderDimensions, orderStatusFilterAvailable: data.headers.includes('Order Status'),
       filters: { mode: [...new Set(data.rows.map(r => r.mode).filter(Boolean))].sort(), market: [...new Set(data.rows.map(r => r.market).filter(Boolean))].sort(),
         year: [...new Set(data.rows.map(r => r.orderDate.match(/\b\d{4}\b/)?.[0]).filter(Boolean))].sort() } });
   }
   if (url.pathname === '/api/report') {
     if (!data) return send(res, 503, { error: loadError });
-    try { return send(res, 200, report(data, url.searchParams.get('kpi'), url.searchParams.get('dimension'), { mode: url.searchParams.get('mode') || '', market: url.searchParams.get('market') || '', year: url.searchParams.get('year') || '' })); }
+    try { return send(res, 200, report(data, url.searchParams.get('kpi'), url.searchParams.get('dimension'), { mode: url.searchParams.get('mode') || '', market: url.searchParams.get('market') || '', year: url.searchParams.get('year') || '', orderStatus: url.searchParams.get('orderStatus') || '' })); }
     catch (error) { return send(res, 400, { error: error.message }); }
   }
   return send(res, 404, { error: 'Nicht gefunden.' });

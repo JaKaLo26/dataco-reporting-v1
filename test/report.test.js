@@ -49,6 +49,24 @@ test('Filter begrenzen Ergebnis und Herkunftsmenge', () => {
   assert.equal(r.filteredRows, 2);
 });
 
+test('Ansicht COMPLETE/CLOSED schließt alle anderen Bestellstatus für jede KPI aus', () => {
+  const filter = { orderStatus: 'closed' };
+  const orders = report(data, 'orders', 'market', filter);
+  const sales = report(data, 'sales', 'market', filter);
+  const late = report(data, 'lateRate', 'market', filter);
+  assert.equal(orders.result, 2);
+  assert.equal(sales.result, 350);
+  assert.equal(late.numerator, 2);
+  assert.equal(late.denominator, 3);
+  assert.equal(orders.filteredRows, 3);
+  assert.equal(orders.excludedByOrderStatus, 3);
+  assert.ok(orders.source.columns.includes('Order Status'));
+});
+
+test('Unbekannter Bestellstatus-Filter wird abgewiesen', () => {
+  assert.throws(() => report(data, 'orders', 'market', { orderStatus: 'PENDING' }), /Unbekannter Bestellstatus-Filter/);
+});
+
 test('Mehrfachzuordnung einer Bestellung wird nicht als additive Aufteilung ausgegeben', () => {
   const changed = { ...data, rows: data.rows.map(r => ({ ...r })) };
   changed.rows[1].market = 'Pacific Asia';

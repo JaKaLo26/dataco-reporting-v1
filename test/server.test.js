@@ -26,6 +26,11 @@ test('HTTP-API liefert Metadaten und nachvollziehbare KPI', async () => {
     assert.equal(body.source.file, 'synthetic.csv');
     assert.equal(body.source.columns.includes('order date (DateOrders)'), true);
     assert.ok(Math.abs(body.parts.reduce((n,x) => n + x.contributionPercent, 0) - 100) < 1e-10);
+    const closedResponse = await fetch(`http://127.0.0.1:${port}/api/report?kpi=orders&dimension=market&orderStatus=closed`);
+    assert.equal(closedResponse.status, 200);
+    const closed = await closedResponse.json();
+    assert.equal(closed.result, 2);
+    assert.equal(closed.excludedByOrderStatus, 3);
   } finally { child.kill(); }
 });
 
