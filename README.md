@@ -1,6 +1,6 @@
 # DataCo Reporting 1.0
 
-Lokales Reporting für den Datensatz **DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS**. Acht vorgegebene KPI sind suchbar und nach Versandart, Markt, Bestellregion, Abteilung oder Kategorie aufschlüsselbar. Jahr, Versandart, Markt und Bestellstatus können gefiltert werden. Die Ansicht zeigt die verwendeten Spalten, Zähler, Nenner, gefilterte Zeilen und den prozentualen Beitrag jeder Gruppe.
+Lokales Reporting für den Datensatz **DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS**. Acht vorgegebene KPI sind suchbar und nach Versandart, Markt, Bestellregion, Abteilung oder Kategorie aufschlüsselbar. Jahr, Versandart, Markt und Bestellstatus können gefiltert werden. Die Ansicht zeigt die verwendeten Spalten, gefilterte Zeilen und den prozentualen Beitrag jeder Gruppe. Zähler, Nenner und Zeilenzahl je Gruppe sind über „Zähler, Nenner und Zeilen anzeigen“ optional einblendbar.
 
 Die rollenbasierte Abnahme ohne LM Studio ist in [ABNAHME.md](ABNAHME.md) dokumentiert.
 

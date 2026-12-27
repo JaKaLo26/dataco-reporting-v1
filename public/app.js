@@ -21,7 +21,10 @@ async function update() {
     const label=document.createElement('span'); label.className='barlabel'; label.title=part.value; label.textContent=part.value;
     const track=document.createElement('div'); track.className='bartrack'; const bar=document.createElement('div'); bar.className='bar'; bar.style.width=`${Math.max(0, Math.min(100, part.contributionPercent || 0))}%`; track.append(bar);
     const value=document.createElement('span'); value.className='barvalue'; value.textContent=pct(part.contributionPercent);
-    const detail=document.createElement('small'); detail.textContent=`Zähler ${nf.format(part.n)} · Nenner ${nf.format(part.d)} · Gruppenwert ${part.result === null ? '—' : nf.format(part.result)} ${kpi.unit} · ${nf.format(part.rows)} Zeilen`;
+    const detail=document.createElement('small'); detail.textContent=`Gruppenwert ${part.result === null ? '—' : nf.format(part.result)} ${kpi.unit}`;
+    const technical=document.createElement('span'); technical.className='technical'; technical.hidden=!$('showDetails').checked;
+    technical.textContent=` · Zähler ${nf.format(part.n)} · Nenner ${nf.format(part.d)} · ${nf.format(part.rows)} Zeilen`;
+    detail.append(technical);
     row.append(label,track,value,detail); $('chart').append(row);
   }
   if (!parts.length) put('chart', 'Keine Daten für diese Filter.');
@@ -50,6 +53,7 @@ async function init() {
   for (const value of meta.filters.mode) $('mode').append(option(value,value));
   for (const value of meta.filters.market) $('market').append(option(value,value));
   $('kpi').value='lateRate';
+  $('showDetails').addEventListener('change',()=>{ for (const el of document.querySelectorAll('.technical')) el.hidden=!$('showDetails').checked; });
   for (const id of ['kpi','dimension','year','mode','market','orderStatus']) $(id).addEventListener('change',()=>update().catch(showError));
   $('search').addEventListener('input',()=>{const q=$('search').value.trim().toLocaleLowerCase('de'); if (!q) return; const match=meta.kpis.find(k=>k.available && [k.label,...(k.aliases||[])].some(label=>label.toLocaleLowerCase('de').includes(q))); if(match){$('kpi').value=match.id;update().catch(showError);}});
   await update();
