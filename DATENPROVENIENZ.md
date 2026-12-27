@@ -14,9 +14,10 @@ Die SHA-256-Prüfsumme der Hauptdatei stimmt mit einer [unabhängigen Dateirefer
 - 180.519 Datenzeilen und 53 Spalten; die CSV-Zeilen enthalten jeweils 53 Felder.
 - Jahre in `order date (DateOrders)`: 2015 bis 2018. Die Zeilenzahlen je Jahr sind 62.650, 62.550, 53.196 und 2.123; 2018 ist daher für einen direkten Jahresvergleich zu kurz.
 - 65.752 eindeutige `Order Id`.
-- Summe `Sales`: 36.784.735,0134 als Geldbetrag; die genaue Währung ist nicht belegt.
-- Positionsquote `Late_delivery_risk = 1`: 54,8291 %.
-- Mittelwert `Days for shipping (real)`: 3,4977 Tage; geplant: 2,9318 Tage.
+- Summe `Sales`: 36.784.735,0134 als Betrag vor Rabatt über alle Bestellstatus; die genaue Währung und realisierter Umsatz sind nicht belegt. Das Feld `Order Item Total` summiert sich auf 33.054.402,38 nach Rabatt.
+- 7.754 Zeilen haben `Delivery Status = Shipping canceled` und gehen nicht in Verspätungsquote oder Versanddauern ein.
+- Positionsquote `Late_delivery_risk = 1` unter den 172.765 nicht stornierten Positionen: 57,2900 % (98.977 / 172.765). Unter allen Positionen wären es 54,8291 %.
+- Mittelwert `Days for shipping (real)` unter nicht stornierten Positionen: 3,4986 Tage; geplant: 2,9331 Tage.
 - Die Bestellungszahl kann nach Versandart, Markt und Bestellregion additiv aufgeteilt werden. Abteilung und Kategorie enthalten Mehrfachzuordnungen pro Bestellung und sind für diesen KPI deaktiviert.
 
-Der Datensatz enthält Kunden-, Adress- und Kontaktfelder. Diese Dateien stehen ausschließlich lokal unter `data/` und sind in `.gitignore` ausgeschlossen. Im Anwendungsspeicher bleiben nur die benötigten KPI-, Filter- und Gruppierungsspalten. Die Prozentangaben sind rechnerische Beiträge, keine kausalen Effekte. Die `Late_delivery_risk`-Quote bezieht sich auf Auftragspositionen, nicht auf eindeutig gezählte Bestellungen.
+Der Datensatz enthält Kunden-, Adress- und Kontaktfelder. Diese Dateien stehen ausschließlich lokal unter `data/` und sind in `.gitignore` ausgeschlossen. Im Anwendungsspeicher bleiben nur die benötigten KPI-, Filter- und Gruppierungsspalten. Die Prozentangaben sind rechnerische Beiträge, keine kausalen Effekte. Die `Late_delivery_risk`-Quote bezieht sich auf Auftragspositionen, nicht auf eindeutig gezählte Bestellungen. Auch nicht stornierte Positionen können einen offenen `Order Status` haben; die Quote ist daher keine abschließende Zustellquote.

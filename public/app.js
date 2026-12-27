@@ -13,7 +13,7 @@ async function update() {
   $('error').hidden = response.ok;
   if (!response.ok) { put('error', result.error); return; }
   const { kpi, source, parts } = result;
-  put('title', kpi.label); put('formula', kpi.method); put('value', result.result === null ? '—' : `${nf.format(result.result)} ${kpi.unit === '%' ? '%' : kpi.unit}`);
+  put('title', kpi.label); put('formula', `${kpi.method}${kpi.scope ? ` · ${kpi.scope}` : ''}`); put('value', result.result === null ? '—' : `${nf.format(result.result)} ${kpi.unit === '%' ? '%' : kpi.unit}`);
   put('basis', result.contributionBasis);
   $('chart').replaceChildren();
   for (const part of parts) {
@@ -21,7 +21,7 @@ async function update() {
     const label=document.createElement('span'); label.className='barlabel'; label.title=part.value; label.textContent=part.value;
     const track=document.createElement('div'); track.className='bartrack'; const bar=document.createElement('div'); bar.className='bar'; bar.style.width=`${Math.max(0, Math.min(100, part.contributionPercent || 0))}%`; track.append(bar);
     const value=document.createElement('span'); value.className='barvalue'; value.textContent=pct(part.contributionPercent);
-    const detail=document.createElement('small'); detail.textContent=`Zähler ${nf.format(part.n)} · Gruppenwert ${part.result === null ? '—' : nf.format(part.result)} ${kpi.unit} · ${nf.format(part.rows)} Zeilen`;
+    const detail=document.createElement('small'); detail.textContent=`Zähler ${nf.format(part.n)} · Nenner ${nf.format(part.d)} · Gruppenwert ${part.result === null ? '—' : nf.format(part.result)} ${kpi.unit} · ${nf.format(part.rows)} Zeilen`;
     row.append(label,track,value,detail); $('chart').append(row);
   }
   if (!parts.length) put('chart', 'Keine Daten für diese Filter.');
@@ -30,6 +30,7 @@ async function update() {
   term('Quellzeilen', `${nf.format(source.rows)} insgesamt · ${nf.format(result.filteredRows)} nach Filter · ${nf.format(result.validRows)} gültig`);
   term('Verwendete Spalten', source.columns.join(', '));
   term('Gruppierung', `${result.dimension.label} (${result.dimension.column})`);
+  if (kpi.scope) term('Einordnung', kpi.scope);
   term('Filter', `Jahr: ${result.filter.year || 'alle'} · Versandart: ${result.filter.mode || 'alle'} · Markt: ${result.filter.market || 'alle'}`);
   term('Eingelesen', new Date(source.loadedAt).toLocaleString('de-DE'));
   put('calculation', `${kpi.method}. Zähler: ${nf.format(result.numerator)}; Nenner: ${nf.format(result.denominator)}. Die Beiträge summieren sich bei positivem Zähler zu 100 %.`);
@@ -46,7 +47,7 @@ async function init() {
   for (const value of meta.filters.market) $('market').append(option(value,value));
   $('kpi').value='lateRate';
   for (const id of ['kpi','dimension','year','mode','market']) $(id).addEventListener('change',()=>update().catch(showError));
-  $('search').addEventListener('input',()=>{const q=$('search').value.toLocaleLowerCase('de'); const match=meta.kpis.find(k=>k.available && k.label.toLocaleLowerCase('de').includes(q)); if(match){$('kpi').value=match.id;update().catch(showError);}});
+  $('search').addEventListener('input',()=>{const q=$('search').value.trim().toLocaleLowerCase('de'); if (!q) return; const match=meta.kpis.find(k=>k.available && [k.label,...(k.aliases||[])].some(label=>label.toLocaleLowerCase('de').includes(q))); if(match){$('kpi').value=match.id;update().catch(showError);}});
   await update();
 }
 function showError(e){ $('error').hidden=false; put('error',e.message); }

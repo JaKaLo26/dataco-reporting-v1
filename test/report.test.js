@@ -15,19 +15,26 @@ test('KPI-Katalog ist mit Demo-Spalten verfügbar', () => {
   assert.equal(catalog(data).filter(x => x.available).length, 8);
 });
 
-test('Umsatz und Beiträge stimmen exakt', () => {
+test('Sales vor Rabatt und Beiträge stimmen exakt', () => {
   const r = report(data, 'sales', 'market');
   assert.equal(r.result, 610);
   assert.equal(r.parts.find(x => x.value === 'Europe').n, 410);
   assert.ok(Math.abs(r.parts.reduce((n,x) => n + x.contributionPercent, 0) - 100) < 1e-10);
 });
 
-test('Verspätungsquote nutzt gültige Positionen als Nenner', () => {
+test('Verspätungsquote schließt stornierte Positionen aus', () => {
   const r = report(data, 'lateRate', 'market');
   assert.equal(r.numerator, 3);
-  assert.equal(r.denominator, 6);
-  assert.equal(r.result, 50);
+  assert.equal(r.denominator, 5);
+  assert.equal(r.result, 60);
   assert.equal(r.parts.find(x => x.value === 'Europe').contributionPercent, 2/3*100);
+});
+
+test('Versanddauer schließt stornierte Positionen aus', () => {
+  const r = report(data, 'actualDays', 'market');
+  assert.equal(r.numerator, 21);
+  assert.equal(r.denominator, 5);
+  assert.equal(r.result, 4.2);
 });
 
 test('Bestellungen werden je Gruppe nur einmal gezählt', () => {

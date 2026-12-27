@@ -8,7 +8,8 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const dataPath = process.env.DATACO_CSV || path.join(root, 'data', 'DataCoSupplyChainDataset.csv');
 const demoPath = path.join(root, 'demo', 'synthetic.csv');
 let data, loadError = null;
-try { data = loadCsv(fs.existsSync(dataPath) ? dataPath : demoPath, !fs.existsSync(dataPath)); }
+const selectedPath = process.env.DATACO_CSV ? dataPath : (fs.existsSync(dataPath) ? dataPath : demoPath);
+try { data = loadCsv(selectedPath, path.resolve(selectedPath) === path.resolve(demoPath)); }
 catch (error) { loadError = error.message; }
 const port = Number(process.env.PORT || 3000);
 const orderDimensions = data ? Object.keys(dimensions).filter(id => { try { report(data, 'orders', id); return true; } catch { return false; } }) : [];
@@ -38,4 +39,4 @@ http.createServer((req, res) => {
     catch (error) { return send(res, 400, { error: error.message }); }
   }
   return send(res, 404, { error: 'Nicht gefunden.' });
-}).listen(port, '127.0.0.1', () => console.log(`DataCo Reporting: http://127.0.0.1:${port} (${data?.demo ? 'Demo' : 'DataCo'})`));
+}).listen(port, '127.0.0.1', () => console.log(`DataCo Reporting: http://127.0.0.1:${port} (${!data ? 'Datenfehler' : data.demo ? 'Demo' : 'DataCo'})`));
